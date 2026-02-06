@@ -19,11 +19,11 @@
             <div>
                 <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-sm">Navigation</h4>
                 <ul class="space-y-4 text-gray-400 text-sm">
-                    <li><a href="index.html" class="hover:text-cyan-500 transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-[10px]"></i> Home</a></li>
-                    <li><a href="awareness.html" class="hover:text-cyan-500 transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-[10px]"></i> Security Awareness</a></li>
-                    <li><a href="tools.html" class="hover:text-cyan-500 transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-[10px]"></i> Analysis Tools</a></li>
-                    <li><a href="videos.html" class="hover:text-cyan-500 transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-[10px]"></i> Videos</a></li>
-                    <li><a href="contact_us.html" class="hover:text-cyan-500 transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-[10px]"></i> Contact Us</a></li>
+                    <li><a href="index.php" class="hover:text-cyan-500 transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-[10px]"></i> Home</a></li>
+                    <li><a href="awareness.php" class="hover:text-cyan-500 transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-[10px]"></i> Security Awareness</a></li>
+                    <li><a href="tools.php" class="hover:text-cyan-500 transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-[10px]"></i> Analysis Tools</a></li>
+                    <li><a href="videos.php" class="hover:text-cyan-500 transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-[10px]"></i> Videos</a></li>
+                    <li><a href="contact_us.php" class="hover:text-cyan-500 transition-colors flex items-center gap-2"><i class="fas fa-chevron-right text-[10px]"></i> Contact Us</a></li>
                 </ul>
             </div>
 

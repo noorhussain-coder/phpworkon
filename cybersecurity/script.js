@@ -1,7 +1,7 @@
 async function loadComponents() {
     const files = { 
-        'navbar-placeholder': 'navbar.php', 
-        'footer-placeholder': 'footer.php' 
+        'navbar-placeholder': 'navbar.html', 
+        'footer-placeholder': 'footer.html' 
     };
 
     // Sabhi fetches ko parallel mein chalane ke liye Promise.all behtar hai
@@ -644,3 +644,677 @@ document.getElementById('dns-btn')?.addEventListener('click', () => {
         currentPage = 1;
         renderVideos(currentPage);
     }
+
+
+     fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar').innerHTML = data;
+            })
+            .catch(error => {
+                console.error('Navbar load nahi hua', error);
+                // optional: error message dikhane ke liye
+                document.getElementById('navbar').innerHTML = '<p style="color:red;">Navbar load nahi hua :(</p>';
+            });
+            // Footer ko load karne ka code (naya add karo)
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-placeholder').innerHTML = data;
+            })
+            .catch(error => {
+                console.error('Footer load nahi hua', error);
+                document.getElementById('footer-placeholder').innerHTML = '<p style="color:red;">Footer nahi load hua :(</p>';
+            });
+            
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const toggleBtn = document.getElementById('theme-toggle');
+    const icon = document.getElementById('theme-icon');
+    const body = document.body;
+
+    // Load saved theme
+    if (localStorage.getItem('theme') === 'light') {
+        body.classList.add('light-mode');
+        icon.classList.replace('fa-moon', 'fa-sun');
+    }
+
+    toggleBtn.addEventListener('click', () => {
+        body.classList.toggle('light-mode');
+
+        if (body.classList.contains('light-mode')) {
+            icon.classList.replace('fa-moon', 'fa-sun');
+            localStorage.setItem('theme', 'light');
+        } else {
+            icon.classList.replace('fa-sun', 'fa-moon');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+
+});
+
+// NEWAPI KEY  JAHAN HAME WORLD WIDE NEWS MILEGI WITH THE HELP KO NEWSAPI
+
+async function fetchCyberNews() {
+    const apiKey = '67fae57f26d5409bb1c59ce341ae8276'; // Apni key yahan dalein
+    const url = `https://newsapi.org/v2/everything?q=cybersecurity+OR+hacking+OR+databreach&sortBy=publishedAt&language=en&apiKey=${apiKey}`;
+
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+        
+        // Pehli 5-10 headlines ko jama karna
+        const headlines = data.articles.slice(0, 8).map(article => {
+            return `🌐 ${article.title} | `;
+        }).join(" ");
+
+        // Marquee mein text update karna
+        document.getElementById('cyber-marquee').innerText = headlines;
+    } catch (error) {
+        console.error("News fetch nahi ho saki:", error);
+    }
+}
+
+// Page load hone par news fetch karein
+fetchCyberNews();
+
+
+    async function updateCyberNews() {
+        const marquee = document.getElementById('cyber-news-ticker');
+        // RSS to JSON converter use kar rahe hain taake news asani se mil jaye
+        const feedUrl = 'https://api.rss2json.com/v1/api.json?rss_url=https://thehackernews.com/feeds/posts/default';
+
+        try {
+            const response = await fetch(feedUrl);
+            const data = await response.json();
+
+            if (data.status === 'ok') {
+                const headlines = data.items.map(item => {
+                    // Title ke sath alert emoji lagana
+                    return `⚠️ ${item.title.toUpperCase()} --- `;
+                }).join(" ");
+
+                marquee.innerHTML = headlines;
+            }
+        } catch (error) {
+            marquee.innerHTML = "🚨 Service temporary unavailable. Stay safe!";
+            console.error("News load nahi ho saki:", error);
+        }
+    }
+
+    // Run function
+    updateCyberNews();
+    
+    // Har 30 minutes baad news refresh karein
+    setInterval(updateCyberNews, 1800000);
+
+    async function fetchCyberNews() {
+        const marquee = document.getElementById('cyber-marquee');
+        // News sources (Vulnerabilities, Malware, Attacks)
+        const rssUrl = encodeURIComponent('https://thehackernews.com/feeds/posts/default');
+        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`;
+
+        try {
+            const response = await fetch(apiUrl);
+            const data = await response.json();
+            
+            if (data.status === 'ok') {
+                const newsItems = data.items.map(item => {
+                    return ` ⚠️ <span style="color: #fff;">${item.title}</span> &nbsp;&nbsp; | &nbsp;&nbsp; `;
+                }).join('');
+                
+                marquee.innerHTML = newsItems + " Stay Safe in the Cyber World! ";
+            }
+        } catch (error) {
+            marquee.innerHTML = "Error loading live news. Check your connection.";
+            console.error("News Fetch Error:", error);
+        }
+    }
+
+    // Run on load
+    fetchCyberNews();
+    // Refresh news every 30 minutes
+    setInterval(fetchCyberNews, 1800000);
+
+
+// Counter animation – starts when section is visible
+document.querySelectorAll('#stats-section .counter').forEach(counter => {
+  const target = parseInt(counter.querySelector('[data-target]')?.getAttribute('data-target') || counter.textContent, 10);
+  if (!target || isNaN(target)) return;
+
+  let count = 0;
+  const duration = 1800; // ms
+  const increment = target / (duration / 16); // ~60fps
+
+  const updateCount = () => {
+    count += increment;
+    if (count < target) {
+      const display = Math.floor(count).toLocaleString();
+      const suffix = counter.querySelector('span:last-child')?.outerHTML || '';
+      counter.innerHTML = display + (suffix ? ' ' + suffix : '');
+      requestAnimationFrame(updateCount);
+    } else {
+      const suffix = counter.querySelector('span:last-child')?.outerHTML || '';
+      counter.innerHTML = target.toLocaleString() + (suffix ? ' ' + suffix : '');
+    }
+  };
+
+  // Intersection Observer – better performance
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries[0].isIntersecting) {
+        updateCount();
+        observer.disconnect();
+      }
+    },
+    { threshold: 0.4 }
+  );
+
+  observer.observe(counter.closest('.grid') || counter);
+});
+
+
+//     //awareness.html ki file ki section ka script code 
+     
+// // Yeh data array future mein badal sakte ho, add/remove/edit kar sakte ho
+// const preventionTips = [
+//     {
+//         iconClass: "fa-key",
+//         title: "Strong Passwords",
+//         description: "Use unique, complex passwords and a manager."
+//     },
+//     {
+//         iconClass: "fa-shield-alt",
+//         title: "Enable 2FA",
+//         description: "Add an extra layer of security to accounts."
+//     },
+//     {
+//         iconClass: "fa-sync-alt",
+//         title: "Regular Updates",
+//         description: "Keep software and devices up to date."
+//     }
+//     // Agar aur tips chahiye to bas yahan naya object daal do
+//     // Example: { iconClass: "fa-lock", title: "Use VPN", description: "..." }
+// ];
+
+// const gridContainer = document.getElementById("prevention-tips-grid");
+
+// // Pehle grid ko khali kar do (agar static cards the to)
+// gridContainer.innerHTML = "";
+
+// // Har tip ke liye card banao aur add karo (exact same HTML structure)
+// preventionTips.forEach(tip => {
+//     const card = document.createElement("div");
+//     card.className = "glass p-6 rounded-2xl";  // bilkul same class
+
+//     card.innerHTML = `
+//         <i class="fas ${tip.iconClass} text-4xl text-cyan-500 mb-4"></i>
+//         <h4 class="text-xl font-bold mb-2">${tip.title}</h4>
+//         <p class="text-sm text-gray-500">${tip.description}</p>
+//     `;
+
+//     gridContainer.appendChild(card);
+// });
+
+
+//awareness 
+document.addEventListener("DOMContentLoaded", () => {
+    const cards = document.querySelectorAll('.attack-card');
+    const modal = document.getElementById('attack-modal');
+    const closeBtn = document.getElementById('close-modal');
+    const title = document.getElementById('modal-title');
+    const definition = document.getElementById('modal-definition');
+    const how = document.getElementById('modal-how');
+    const protection = document.getElementById('modal-protection');
+    const video = document.getElementById('modal-video');
+    const more = document.getElementById('modal-more');
+    const moreLink = document.getElementById('modal-more-link');
+
+    // Data for each threat (tera previous knowledge se compile kiya)
+    const threats = {
+        phishing: {
+            title: 'Phishing',
+            definition: 'Phishing ek cyber attack hai jisme attackers fake emails, messages ya websites banate hain jo real lagte hain, taake aap sensitive info (jaise passwords, credit card details) share kar do.',
+            how: 'Yeh usually email se shuru hota hai jo urgent lagta hai (jaise "Your account is hacked! Click here"). Click karne pe malware install ho jata hai ya fake login page pe le jata hai. AI ab isko zyada personalized bana raha hai.',
+            protection: [
+                'Har urgent message ko verify karo (sender ka email check karo).',
+                'Links pe click na karo — direct website jaao.',
+                'Phishing-resistant MFA enable karo.',
+                'Antivirus with AI detection use karo.'
+            ],
+            video: 'https://www.youtube.com/embed/qdpReVgpQhc', // Embed URL (iframe src)
+            more: 'Aur details ke liye, yeh article padho ya awareness page visit karo.',
+            moreLink: 'awareness.html#phishing' // Apne page ka link
+        },
+        malware: {
+            title: 'Malware',
+            definition: 'Malware malicious software hai jo aapke device ko infect karta hai, data steal karta hai, ya system damage karta hai (jaise viruses, trojans, spyware).',
+            how: 'Yeh infected attachments, pirated software, ya vulnerable apps se aata hai. Ek baar install hone pe, background mein run hota hai aur data leak karta hai.',
+            protection: [
+                'Software hamesha update rakho.',
+                'Antivirus scan regularly karo.',
+                'Unknown sources se download na karo.',
+                'Behavioral detection wala security tool use karo.'
+            ],
+            video: 'https://www.youtube.com/embed/NqhN-bhIC-0',
+            more: 'Malware ke types aur examples ke liye yeh dekho.',
+            moreLink: 'awareness.html#malware'
+        },
+        ransomware: {
+            title: 'Ransomware',
+            definition: 'Ransomware aapke files ko encrypt kar deta hai aur unko unlock karne ke badle paisa maangta hai (ransom).',
+            how: 'Phishing ya vulnerability se entry milti hai, phir network scan karta hai, backups delete karta hai, aur files lock kar deta hai. Double extortion mein data leak bhi threaten karta hai.',
+            protection: [
+                'Offline backups rakho (3-2-1 rule).',
+                'Ransomware protection wala antivirus use karo.',
+                'Macros disable karo Office mein.',
+                'Kabhi ransom na do — yeh encourage karta hai.'
+            ],
+            video: 'https://www.youtube.com/embed/lIsWpCMBxHQ',
+            more: 'Recent ransomware attacks ke bare mein jaanne ke liye.',
+            moreLink: 'awareness.html#ransomware'
+        },
+        'social-engineering': {
+            title: 'Social Engineering',
+            definition: 'Social engineering insaanon ko manipulate karta hai taake wo confidential info de dein, bina tech hack kiye.',
+            how: 'Impersonation (jaise boss ban ke call), baiting (free offers), ya pretexting (fake story) se. Deepfakes ab isko aur dangerous bana rahe hain.',
+            protection: [
+                'Har request ko second channel se verify karo (jaise call back karo).',
+                'Secret code words family/colleagues ke saath use karo.',
+                'Awareness training lo.',
+                'Urgent demands pe pause karo aur socho.'
+            ],
+            video: 'https://www.youtube.com/embed/uvKTMgWRPw4',
+            more: 'Social engineering ke real examples aur tips.',
+            moreLink: 'awareness.html#social-engineering'
+        }
+    };
+
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            const threat = card.dataset.threat;
+            const data = threats[threat];
+            
+            title.textContent = data.title;
+            definition.textContent = data.definition;
+            how.textContent = data.how;
+            
+            protection.innerHTML = '';
+            data.protection.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                protection.appendChild(li);
+            });
+            
+            video.innerHTML = `<iframe class="w-full h-full" src="${data.video}" frameborder="0" allowfullscreen></iframe>`;
+            
+            more.textContent = data.more;
+            moreLink.href = data.moreLink;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+    });
+
+    closeBtn.addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    });
+
+    // Overlay click to close
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    });
+}); 
+
+
+
+// <!-- Counter Animation Script - Ye sirf stats section ke liye hai -->
+
+
+// Counter Animation with debug logs
+document.addEventListener('DOMContentLoaded', function() {
+    // Use more specific selector to avoid conflicts
+    const counters = document.querySelectorAll('#stats-section .counter span[data-target]');
+
+    console.log("Counters found:", counters.length);
+    if (counters.length === 0) {
+        console.warn("No counters found → check: #stats-section exists? .counter class? span[data-target]?");
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            const span = entry.target;
+            const targetStr = span.getAttribute('data-target') || '';
+            console.log("Found counter → data-target =", targetStr);
+
+            const target = Number(targetStr.trim());
+
+            if (isNaN(target) || targetStr === '') {
+                console.error("Invalid target value:", targetStr, "→ setting to ERR");
+                span.textContent = 'ERR';
+                return;
+            }
+
+            const suffixEl = span.nextElementSibling;
+            const suffix = suffixEl ? suffixEl.textContent.trim() : '';
+
+            let current = 0;
+            const duration = 2200; // ms
+            const increment = target / (duration / 16); // ~60 fps
+
+            const isBig = target >= 1_000_000;
+
+            function animate() {
+                current += increment;
+
+                if (current < target) {
+                    let val = isBig 
+                        ? Math.floor(current / 1_000_000).toLocaleString()
+                        : Math.floor(current).toLocaleString();
+                    span.textContent = val;
+                    requestAnimationFrame(animate);
+                } else {
+                    let final = isBig 
+                        ? (target / 1_000_000).toLocaleString() 
+                        : target.toLocaleString();
+                    span.textContent = final;
+                    // Keep suffix as-is (it's outside the span)
+                }
+            }
+
+            requestAnimationFrame(animate);
+            observer.unobserve(span);
+        });
+    }, {
+        threshold: 0.3,
+        rootMargin: "0px 0px -80px 0px"
+    });
+
+    counters.forEach(el => {
+        console.log("Observing:", el);
+        observer.observe(el);
+    });
+});
+
+
+// Very simple counter – starts when page loads
+document.addEventListener('DOMContentLoaded', () => {
+  const counters = document.querySelectorAll('span.counter[data-target]');
+
+  counters.forEach(el => {
+    const target = parseInt(el.getAttribute('data-target'), 10);
+    let current = 0;
+    const increment = target / 120;   // ≈ 1.2 seconds – change to slower/faster
+    const isBigNumber = target >= 1000000;
+
+    const updateCount = () => {
+      current += increment;
+      if (current < target) {
+        // Show commas for millions, no decimal
+        el.textContent = Math.floor(current).toLocaleString('en-US');
+        requestAnimationFrame(updateCount);
+      } else {
+        el.textContent = target.toLocaleString('en-US');
+      }
+    };
+
+    // Small delay so it feels natural + only run if in viewport (optional)
+    setTimeout(() => {
+      updateCount();
+    }, 300);
+  });
+});
+
+// how attacks unfold index.html js file
+
+function toggleExpand(card) {
+      const short = card.querySelector('.short-text');
+      const full  = card.querySelector('.full-text');
+      const btn   = card.querySelector('.toggle-btn');
+      const close = card.querySelector('.close-indicator');
+
+      if (full.classList.contains('hidden')) {
+        // Expand
+        short.classList.add('hidden');
+        full.classList.remove('hidden');
+        btn.textContent = 'Show Less ↑';
+        close.classList.remove('hidden');
+        card.classList.add('bg-opacity-10'); // optional visual feedback
+      } else {
+        // Collapse
+        full.classList.add('hidden');
+        short.classList.remove('hidden');
+        btn.textContent = 'See More →';
+        close.classList.add('hidden');
+        card.classList.remove('bg-opacity-10');
+      }
+    }
+    // videos link of related attacks
+    
+
+
+function toggleExpand(card) {
+      const short = card.querySelector('.short-text');
+      const full  = card.querySelector('.full-text');
+      const btn   = card.querySelector('.toggle-btn');
+      const close = card.querySelector('.close-indicator');
+
+      if (full.classList.contains('hidden')) {
+        short.classList.add('hidden');
+        full.classList.remove('hidden');
+        btn.textContent = 'Show Less ↑';
+        close.classList.remove('hidden');
+        card.classList.add('bg-opacity-10');
+      } else {
+        full.classList.add('hidden');
+        short.classList.remove('hidden');
+        btn.textContent = 'See More →';
+        close.classList.add('hidden');
+        card.classList.remove('bg-opacity-10');
+      }
+    }
+
+    // toggle buttonjs
+
+    // assets/js/script.js
+
+// Mobile Menu Toggle
+function initMobileMenu() {
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('mobile-sidebar');
+    const closeBtn = document.getElementById('close-sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+
+    if (!menuBtn || !sidebar) return;
+
+    menuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('translate-x-full');
+        sidebar.classList.toggle('translate-x-0');
+        overlay.classList.toggle('opacity-0');
+        overlay.classList.toggle('opacity-100');
+        overlay.classList.toggle('pointer-events-none');
+        overlay.classList.toggle('pointer-events-auto');
+
+        const icon = menuBtn.querySelector('i');
+        if (icon) {
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        }
+    });
+
+    closeBtn.addEventListener('click', () => {
+        sidebar.classList.add('translate-x-full');
+        sidebar.classList.remove('translate-x-0');
+        overlay.classList.add('opacity-0', 'pointer-events-none');
+        overlay.classList.remove('opacity-100', 'pointer-events-auto');
+        
+        const icon = menuBtn.querySelector('i');
+        if (icon) {
+            icon.classList.add('fa-bars');
+            icon.classList.remove('fa-times');
+        }
+    });
+
+    overlay.addEventListener('click', () => closeBtn.click());
+}
+
+// Theme Toggle
+function initTheme() {
+    const html = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle');
+    const icon = document.getElementById('theme-icon');
+
+    if (!toggleBtn || !icon) return;
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+        html.classList.add('light-mode');
+        icon.classList.replace('fa-moon', 'fa-sun');
+    } else {
+        html.classList.remove('light-mode');
+        icon.classList.replace('fa-sun', 'fa-moon');
+    }
+
+    // Toggle on click
+    toggleBtn.addEventListener('click', () => {
+        if (html.classList.contains('light-mode')) {
+            html.classList.remove('light-mode');
+            icon.classList.replace('fa-sun', 'fa-moon');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            html.classList.add('light-mode');
+            icon.classList.replace('fa-moon', 'fa-sun');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+}
+
+// Navbar load + initialize everything
+function loadNavbar() {
+    fetch('navbar.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('navbar-placeholder').innerHTML = data;
+            initMobileMenu();
+            initTheme();           // ← theme bhi navbar load hone ke baad init karo
+        })
+        .catch(err => console.error('Navbar load failed:', err));
+}
+
+// Run on page load
+document.addEventListener('DOMContentLoaded', () => {
+    loadNavbar();
+});
+// assets/js/script.js
+
+// Mobile Menu Toggle (tumhara existing code)
+function initMobileMenu() {
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('mobile-sidebar');
+    const closeBtn = document.getElementById('close-sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+
+    if (!menuBtn || !sidebar) return;
+
+    menuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('translate-x-full');
+        sidebar.classList.toggle('translate-x-0');
+        overlay.classList.toggle('opacity-0');
+        overlay.classList.toggle('opacity-100');
+        overlay.classList.toggle('pointer-events-none');
+        overlay.classList.toggle('pointer-events-auto');
+
+        const icon = menuBtn.querySelector('i');
+        icon?.classList.toggle('fa-bars');
+        icon?.classList.toggle('fa-times');
+    });
+
+    closeBtn.addEventListener('click', () => {
+        sidebar.classList.add('translate-x-full');
+        sidebar.classList.remove('translate-x-0');
+        overlay.classList.add('opacity-0', 'pointer-events-none');
+        overlay.classList.remove('opacity-100', 'pointer-events-auto');
+        
+        const icon = menuBtn.querySelector('i');
+        icon?.classList.add('fa-bars');
+        icon?.classList.remove('fa-times');
+    });
+
+    overlay.addEventListener('click', () => closeBtn.click());
+}
+
+// Theme Toggle (updated for better compatibility)
+function initTheme() {
+    const html = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle');
+    const icon = document.getElementById('theme-icon');
+
+    if (!toggleBtn || !icon) return;
+
+    // Load saved theme (default dark)
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+        html.classList.add('light-mode');
+        html.classList.remove('dark');
+        icon.classList.replace('fa-moon', 'fa-sun');
+    } else {
+        html.classList.remove('light-mode');
+        html.classList.add('dark');
+        icon.classList.replace('fa-sun', 'fa-moon');
+    }
+
+    // Toggle function
+    toggleBtn.addEventListener('click', () => {
+        if (html.classList.contains('light-mode')) {
+            html.classList.remove('light-mode');
+            html.classList.add('dark');
+            icon.classList.replace('fa-sun', 'fa-moon');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            html.classList.add('light-mode');
+            html.classList.remove('dark');
+            icon.classList.replace('fa-moon', 'fa-sun');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+}
+
+// Navbar fetch + init everything
+function loadNavbar() {
+    fetch('navbar.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('navbar-placeholder').innerHTML = data;
+            initMobileMenu();
+            initTheme();  // Theme init after navbar loads (button available ho jaye)
+        })
+        .catch(err => console.error('Navbar load failed:', err));
+}
+
+// Run on page load
+document.addEventListener('DOMContentLoaded', () => {
+    loadNavbar();
+
+    // Back to top button (tumhara existing)
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backToTop.classList.add('show');
+        } else {
+            backToTop.classList.remove('show');
+        }
+    });
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+});
+

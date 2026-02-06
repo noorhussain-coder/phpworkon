@@ -1,4 +1,5 @@
 
+
 <?php
 $allowed_roles = ['user']; 
 include('./configs/auth.php'); 
@@ -24,51 +25,20 @@ if ($result && $result->num_rows > 0) {
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Disable video progress bar */
-        video::-webkit-media-controls-timeline { display: none; }
-        video::-moz-media-controls-timeline { display: none; }
-        video::-webkit-media-controls-current-time-display { display: none; }
-        video::-webkit-media-controls-time-remaining-display { display: none; }
-    </style>
 </head>
 <body class="bg-black text-white font-sans">
-
-    <!-- Video Modal -->
-    <div id="videoModal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-lg flex items-center justify-center p-4 pt-20">
-        <div class="relative w-full max-w-5xl max-h-[85vh] flex flex-col py-10">
-            <!-- Video Player -->
-            <div class="relative w-full flex-1 flex items-center justify-center bg-black rounded-lg overflow-hidden border border-cyan-500/30 shadow-2xl shadow-cyan-500/50">
-                <!-- Close Button - INSIDE VIDEO -->
-                <button onclick="closeVideoModal()" class="absolute top-4 right-4 text-white text-4xl hover:text-cyan-400 transition z-[60] hover:scale-110 transform duration-300 bg-black/50 hover:bg-black/80 rounded-full w-12 h-12 flex items-center justify-center">
-                    <i class="fas fa-times-circle"></i>
-                </button>
-                
-                <video id="modalVideo" class="w-full h-full object-contain" controls autoplay controlsList="nodownload">
-                    <source id="modalVideoSource" src="" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-
-            <!-- Video Info -->
-            <div class="mt-4 px-2">
-                <h2 id="modalTitle" class="text-2xl font-bold text-white mb-2"></h2>
-                <p id="modalDescription" class="text-gray-300 text-sm leading-relaxed"></p>
-            </div>
-        </div>
-    </div>
 
     <!-- Navbar Placeholder -->
     <div id="navbar-placeholder" class="min-h-[80px]"></div>
 
     <!-- Live Alerts Bar (same as index) -->
-    <div class="bg-red-600/10 border-y border-red-600/20 py-2 overflow-hidden z-20 relative font-mono">
-        <div class="flex items-center cursor-pointer">
-            <span class="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 ml-4 rounded animate-pulse whitespace-nowrap">LIVE ALERTS</span>
-            <marquee class="text-sm font-medium text-gray-300 ml-4">
-                ⚠️ Critical Vulnerability found in Android Chrome... 🌐 Major data breach at Global Bank... 🔒 New Ransomware "CyberX" spreading... 🚨 Update your passwords!
-            </marquee>
-        </div>
+  <div class="news-container" style="background: #111; color: #0f0; padding: 3px; font-family: 'Courier New', monospace; border: 1px solid #333;">
+    <span style="background: #f00; color: #fff; padding: 2px 8px; font-weight: bold; margin-right: 10px;">CYBER ALERTS:</span>
+    
+    <marquee id="cyber-marquee" behavior="scroll" direction="left" scrollamount="6">
+        Loading latest worldwide cyber security alerts...
+    </marquee>
+</div>
     </div>
 
     <!-- Hero Section -->
@@ -94,31 +64,62 @@ if ($result && $result->num_rows > 0) {
                 </span>
                 <span class="text-cyan-400 text-[10px] font-black tracking-[0.3em] uppercase">Video Library: Active</span>
             </div>
-            <section class="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-black">
-                <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0 opacity-50">
-                    <source src="backvideo1.mp4" type="video/mp4">
-                    <source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-binary-code-and-data-9964-large.mp4" type="video/mp4">
-                </video>
-                <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-black z-10"></div>
-                <div class="container mx-auto px-6 relative z-20 text-center">
-                    <h1 class="text-5xl md:text-8xl font-black mb-6 tracking-tight leading-none uppercase text-white">
-                        MASTER <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 neon-text">CYBER SECURITY</span>
-                    </h1>
-                    <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Dive deep into expert-curated videos — from beginner basics to advanced penetration testing, real threats & strong defenses.
-                    </p>
-                    <div class="flex flex-col md:flex-row justify-center gap-6 mb-16">
-                        <a href="#video-gallery" class="relative group px-10 py-4 bg-cyan-500 text-black font-extrabold rounded-xl transition-all overflow-hidden shadow-[0_0_20px_rgba(0,212,255,0.3)]">
-                            <span class="relative z-10 uppercase tracking-wider">Explore Library <i class="fas fa-play ml-2"></i></span>
-                            <div class="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-30 group-hover:animate-shine"></div>
-                        </a>
-                        <a href="tools.html" class="glass px-10 py-4 text-white font-bold rounded-xl border border-white/20 hover:bg-white/10 transition-all flex items-center justify-center gap-3 uppercase tracking-wider">
-                            <i class="fas fa-tools text-cyan-500"></i> Security Tools
-                        </a>
-                    </div>
-                </div>
-            </section>
-            
+           <section class="relative w-full min-h-[70vh] md:min-h-screen flex items-center justify-center overflow-hidden bg-black py-12 md:py-0">
+  <!-- Background Video -->
+  <video
+    autoplay
+    loop
+    muted
+    playsinline
+    class="absolute inset-0 w-full h-full object-cover z-0 opacity-40 md:opacity-50"
+  >
+    <source src="about.mp4" type="video/mp4" />
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-binary-code-and-data-9964-large.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Overlay gradient (stronger on mobile for better text contrast) -->
+  <div class="absolute inset-0 bg-gradient-to-b from-black/85 via-black/50 to-black/90 z-10"></div>
+
+  <!-- Content container -->
+  <div class="container mx-auto px-5 sm:px-6 lg:px-8 relative z-20 text-center">
+    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-5 md:mb-8 tracking-tight leading-tight uppercase text-white">
+      MASTER<br class="sm:hidden" />
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 neon-text">
+        CYBER SECURITY
+      </span>
+    </h1>
+
+    <p class="text-base sm:text-lg md:text-xl text-gray-300 max-w-xl sm:max-w-2xl md:max-w-3xl mx-auto mb-8 md:mb-12 leading-relaxed font-light">
+      Dive deep into expert-curated videos — from beginner basics to advanced penetration testing, real threats & strong defenses.
+    </p>
+
+    <!-- Buttons – stack on mobile, side-by-side on desktop -->
+    <div class="flex flex-col sm:flex-row justify-center items-center gap-5 sm:gap-6">
+      <!-- Primary button -->
+      <a
+        href="#video-gallery"
+        class="group relative px-8 sm:px-10 py-4 bg-cyan-500 hover:bg-cyan-400 text-black font-extrabold rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(0,212,255,0.4)] hover:shadow-[0_0_35px_rgba(0,212,255,0.6)] overflow-hidden w-full sm:w-auto min-w-[220px]"
+      >
+        <span class="relative z-10 uppercase tracking-wider text-sm sm:text-base">
+          Explore Library <i class="fas fa-play ml-2"></i>
+        </span>
+        <div
+          class="absolute top-0 -inset-full h-full w-1/2 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white/40 opacity-0 group-hover:opacity-100 group-hover:animate-shine transition-opacity duration-500"
+        ></div>
+      </a>
+
+      <!-- Secondary button -->
+      <a
+        href="tools.html"
+        class="glass px-8 sm:px-10 py-4 text-white font-bold rounded-xl border border-white/30 hover:bg-white/10 transition-all duration-300 flex items-center justify-center gap-3 uppercase tracking-wider text-sm sm:text-base w-full sm:w-auto min-w-[220px]"
+      >
+        <i class="fas fa-tools text-cyan-400"></i>
+        Security Tools
+      </a>
+    </div>
+  </div>
+</section>
             <!-- Certifications badges -->
             <div class="flex flex-wrap justify-center items-center gap-8 opacity-40 grayscale hover:grayscale-0 transition-all duration-700">
                 <div class="flex items-center gap-2"><i class="fas fa-shield-check text-lg"></i><span class="text-[9px] font-bold uppercase tracking-widest">ISO 27001</span></div>
@@ -164,7 +165,7 @@ if ($result && $result->num_rows > 0) {
                 </div>
                 <div class="lg:w-1/2 order-1 lg:order-2">
                     <div class="inline-block px-3 py-1 rounded border border-cyan-500/30 bg-cyan-500/10 text-cyan-500 text-[10px] font-black mb-6 uppercase tracking-widest">Professional Video Library</div>
-                    <h2 class="text-4xl md:text-5xl font-black mb-6 uppercase italic leading-tight tracking-tighter text-white">
+                    <h2 class="text-4xl md:text-3xl font-black mb-6 uppercase italic leading-tight tracking-tighter text-white">
                         Curated by <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Security Experts</span>
                     </h2>
                     <p class="text-gray-400 mb-10 text-sm leading-relaxed max-w-lg">
@@ -181,32 +182,50 @@ if ($result && $result->num_rows > 0) {
     </section>
 
     <!-- Stats Section (updated for videos) -->
-    <section id="stats-section" class="py-20 bg-black border-y border-white/5 relative overflow-hidden">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-cyan-500/5 blur-[120px] pointer-events-none"></div>
-        <div class="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center px-6 relative z-10">
+   <section id="stats-section" class="py-12 bg-black border-y border-white/5 relative overflow-hidden">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-cyan-500/5 blur-[120px] pointer-events-none"></div>
+
+    <div class="container mx-auto px-6 relative z-10">
+        <h2 class="text-2xl md:text-3xl font-black uppercase italic tracking-tighter text-white mb-10 text-center">
+            Our Digital <span class="text-cyan-500">Footprint</span>
+        </h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div class="p-4 group">
-                <h3 class="text-4xl md:text-5xl font-black text-cyan-500 counter flex justify-center items-baseline" data-target="500">0<span class="text-2xl ml-1">+</span></h3>
+                <h3 class="text-4xl md:text-5xl font-black text-cyan-500 counter flex justify-center items-baseline" data-target="500">
+                    0<span class="text-2xl ml-1">+</span>
+                </h3>
                 <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mt-3 font-bold group-hover:text-white transition-colors">Videos Available</p>
             </div>
+
             <div class="p-4 group">
-                <h3 class="text-4xl md:text-5xl font-black text-white counter" data-target="100000">0<span class="text-2xl ml-1">+</span></h3>
+                <h3 class="text-4xl md:text-5xl font-black text-white counter" data-target="100000">
+                    0<span class="text-2xl ml-1">+</span>
+                </h3>
                 <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mt-3 font-bold group-hover:text-cyan-500 transition-colors">Total Views</p>
             </div>
+
             <div class="p-4 group">
-                <h3 class="text-4xl md:text-5xl font-black text-red-500 counter flex justify-center items-baseline" data-target="50">0<span class="text-2xl ml-1">+</span></h3>
+                <h3 class="text-4xl md:text-5xl font-black text-cyan-400 counter flex justify-center items-baseline" data-target="50">
+                    0<span class="text-2xl ml-1">+</span>
+                </h3>
                 <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mt-3 font-bold group-hover:text-white transition-colors">Categories</p>
             </div>
+
             <div class="p-4 group">
-                <h3 class="text-4xl md:text-5xl font-black text-cyan-500 counter flex justify-center items-baseline" data-target="99">0<span class="text-2xl ml-1">%</span></h3>
+                <h3 class="text-4xl md:text-5xl font-black text-cyan-500 counter flex justify-center items-baseline" data-target="99">
+                    0<span class="text-2xl ml-1">%</span>
+                </h3>
                 <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mt-3 font-bold group-hover:text-white transition-colors">Uptime</p>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
    <!-- Video Categories Explained - Ab clickable & linked to gallery -->
 <section class="py-24 bg-black/40">
     <div class="container mx-auto px-6">
-        <h2 class="text-4xl font-black mb-16 text-center uppercase tracking-tighter italic">
+        <h2 class="text-3xl font-black mb-16 text-center uppercase tracking-tighter italic">
             Video Categories <span class="text-cyan-500">Explained</span>
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -240,7 +259,7 @@ if ($result && $result->num_rows > 0) {
 
     <!-- Featured Video -->
     <section class="py-24 bg-gray-900/10 text-center">
-        <h2 class="text-4xl font-black mb-12 uppercase italic">Featured <span class="text-cyan-400">Video</span></h2>
+        <h2 class="text-3xl font-black mb-12 uppercase italic">Featured <span class="text-cyan-400">Video</span></h2>
         <div class="max-w-4xl mx-auto p-2 glass rounded-3xl shadow-2xl shadow-cyan-500/10">
             <div class="aspect-video relative overflow-hidden rounded-2xl">
                 <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/WO7wP3QaJ_g?rel=0&modestbranding=1" frameborder="0" allowfullscreen></iframe>
@@ -249,11 +268,11 @@ if ($result && $result->num_rows > 0) {
     </section>
 
     <!-- Video Gallery Section with Real Links -->
-    <!-- <section id="video-gallery" class="py-24 bg-black/60 overflow-hidden border-t border-white/5 relative">
+    <section id="video-gallery" class="py-24 bg-black/60 overflow-hidden border-t border-white/5 relative">
         <div class="container mx-auto px-6">
             <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
                 <div class="border-l-4 border-cyan-500 pl-6 text-left">
-                    <h2 class="text-4xl font-black uppercase italic tracking-tighter text-white">
+                    <h2 class="text-3xl font-black uppercase italic tracking-tighter text-white">
                         Video <span class="text-cyan-500">Gallery</span>
                     </h2>
                     <p class="text-gray-500 font-mono text-[10px] mt-2 tracking-[0.3em] uppercase">
@@ -275,56 +294,8 @@ if ($result && $result->num_rows > 0) {
                     </div>
                 </div>
             </div>
-            <div id="video-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
-            <div id="pagination" class="text-center mt-8 text-gray-400"></div>
-        </div>
-    </section> -->
-    <section id="video-gallery" class="py-24 bg-black/60 overflow-hidden border-t border-white/5 relative">
-    <div class="container mx-auto px-6">
-
-        <!-- Header + Controls (UNCHANGED) -->
-        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-            <div class="border-l-4 border-cyan-500 pl-6 text-left">
-                <h2 class="text-4xl font-black uppercase italic tracking-tighter text-white">
-                    Video <span class="text-cyan-500">Gallery</span>
-                </h2>
-                <p class="text-gray-500 font-mono text-[10px] mt-2 tracking-[0.3em] uppercase">
-                    Browse & Watch: Latest 2025-2026 Courses (Search, Filter, Paginate)
-                </p>
-            </div>
-
-            <div class="flex flex-col md:flex-row items-center gap-4 w-full md:w-auto">
-                <input type="text" id="video-search" placeholder="Search videos..."
-                       class="bg-black/50 border border-white/10 rounded-xl px-6 py-3 text-xs font-mono
-                              focus:outline-none focus:border-cyan-500 transition-all text-cyan-400 flex-1 mb-4 md:mb-0">
-
-                <select id="video-filter"
-                        class="bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-xs font-mono
-                               text-cyan-400 focus:outline-none focus:border-cyan-500 transition-all mr-4">
-                    <option value="all">All Categories</option>
-                    <option value="basics">Basics</option>
-                    <option value="advanced">Advanced</option>
-                    <option value="threats">Threats</option>
-                    <option value="defenses">Defenses</option>
-                </select>
-
-                <div class="flex gap-2">
-                    <button id="prev-page"
-                            class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center
-                                   text-cyan-500 hover:bg-cyan-500 hover:text-black transition-all disabled:opacity-50">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button id="next-page"
-                            class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center
-                                   text-cyan-500 hover:bg-cyan-500 hover:text-black transition-all disabled:opacity-50">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- VIDEO GRID (PHP CONVERTED PART) -->
-        <div id="video-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div id="video-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div id="video-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     
             <?php if (empty($videos)): ?>
                 <div class="col-span-full py-16">
@@ -395,20 +366,19 @@ if ($result && $result->num_rows > 0) {
             <?php endif; ?>
 
         </div>
-
-        <div id="pagination" class="text-center mt-8 text-gray-400"></div>
-    </div>
-</section>
-
+            </div>
+            <div id="pagination" class="text-center mt-8 text-gray-400"></div>
+        </div>
+    </section>
 
     <!-- ────────────────────────────────────────────────
          NAYE PROFESSIONAL SECTIONS (sirf yahan add kiye gaye)
     ──────────────────────────────────────────────── -->
 
     <!-- Professional Section 1: Testimonials / Community Feedback -->
-    <section class="py-20 bg-[#0a0d12] relative overflow-hidden">
+    <section class="py-5 bg-[#0a0d12] relative overflow-hidden">
         <div class="container mx-auto px-6">
-            <h2 class="text-4xl md:text-5xl font-black text-center uppercase tracking-tighter italic mb-16">
+            <h2 class="text-4xl md:text-3xl font-black text-center uppercase tracking-tighter italic mb-16">
                 What Our <span class="text-cyan-500">Learners</span> Say
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -475,7 +445,7 @@ if ($result && $result->num_rows > 0) {
         <div class="container mx-auto px-6 relative z-10 text-center">
             <div class="max-w-4xl mx-auto glass p-12 md:p-16 rounded-[3rem] border border-cyan-500/20 shadow-2xl shadow-cyan-900/40 backdrop-blur-xl">
                 <i class="fas fa-bell text-7xl text-cyan-500 mb-8 animate-pulse"></i>
-                <h2 class="text-4xl md:text-6xl font-black mb-6 uppercase tracking-tighter leading-tight">
+                <h2 class="text-4xl md:text-3xl font-black mb-6 uppercase tracking-tighter leading-tight">
                     Stay Updated with <span class="text-cyan-500">Cyber Threats</span>
                 </h2>
                 <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
@@ -540,7 +510,7 @@ if ($result && $result->num_rows > 0) {
     ──────────────────────────────────────────────── -->
 
     <!-- New Section 1: FAQ Accordion (realistic Q&A) -->
-    <section class="py-24 bg-black/70 border-t border-cyan-900/30">
+    <section class="py-10 bg-black/70 border-t border-cyan-900/30">
         <div class="container mx-auto px-6">
             <h2 class="text-4xl md:text-5xl font-black text-center uppercase tracking-tighter italic mb-16">
                 Frequently Asked <span class="text-cyan-500">Questions</span>
@@ -590,7 +560,7 @@ if ($result && $result->num_rows > 0) {
     </section>
 
     <!-- New Section 2: Quick Related Tools Cards -->
-    <section class="py-20 bg-gradient-to-b from-black to-[#05070a]">
+    <section class="py-10 bg-gradient-to-b from-black to-[#05070a]">
         <div class="container mx-auto px-6">
             <h2 class="text-4xl md:text-5xl font-black text-center uppercase tracking-tighter italic mb-16">
                 Recommended <span class="text-cyan-500">Security Tools</span>
@@ -661,7 +631,7 @@ if ($result && $result->num_rows > 0) {
         });
     </script>
     <!-- New: FAQ Section (Accordion) -->
-    <section class="py-24 bg-black/80 border-t border-cyan-900/30">
+    <section class="py-10 bg-black/80 border-t border-cyan-900/30">
         <div class="container mx-auto px-6">
             <h2 class="text-4xl md:text-5xl font-black text-center uppercase tracking-tighter italic mb-16">
                 Frequently Asked <span class="text-cyan-500">Questions</span>
@@ -711,7 +681,7 @@ if ($result && $result->num_rows > 0) {
     </section>
 
     <!-- New: Quick Share & Feedback Section -->
-    <section class="py-20 bg-gradient-to-b from-black to-[#05070a] border-t border-cyan-900/30">
+    <section class="py-10 bg-gradient-to-b from-black to-[#05070a] border-t border-cyan-900/30">
         <div class="container mx-auto px-6 text-center">
             <h2 class="text-4xl font-black uppercase tracking-tighter italic mb-10">
                 Share this Library & Give Feedback
@@ -760,48 +730,6 @@ if ($result && $result->num_rows > 0) {
                 document.getElementById('footer-placeholder').innerHTML = html;
             })
             .catch(e => console.log("Footer nahi load hua → ", e));
-    </script>
-
-    <!-- Video Modal JavaScript Functions -->
-    <script>
-        function openVideoModal(videoUrl, title, description) {
-            const modal = document.getElementById('videoModal');
-            const videoSource = document.getElementById('modalVideoSource');
-            const videoElement = document.getElementById('modalVideo');
-            const titleEl = document.getElementById('modalTitle');
-            const descEl = document.getElementById('modalDescription');
-            
-            videoSource.src = videoUrl;
-            videoElement.load();
-            titleEl.textContent = title;
-            descEl.textContent = description;
-            
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeVideoModal() {
-            const modal = document.getElementById('videoModal');
-            const videoElement = document.getElementById('modalVideo');
-            
-            videoElement.pause();
-            modal.classList.add('hidden');
-            document.body.style.overflow = 'auto';
-        }
-
-        // Close modal when pressing Escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closeVideoModal();
-            }
-        });
-
-        // Close modal when clicking outside the video
-        document.getElementById('videoModal')?.addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeVideoModal();
-            }
-        });
     </script>
 </body>
 </html>

@@ -323,3 +323,47 @@ html {
     grid-template-columns: 1fr;
   }
 }
+/* Light Mode */
+.light-mode {
+    background-color: #f9fafb;
+    color: #111827;
+}
+
+.light-mode nav {
+    background: rgba(255,255,255,0.8) !important;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.light-mode .nav-link {
+    color: #374151 !important;
+}
+
+.light-mode .nav-link:hover {
+    color: #06b6d4 !important;
+}
+
+.light-mode .nav-link.active {
+    color: #000 !important;
+    border-bottom-color: #06b6d4;
+    text-shadow: none;
+}
+
+/* Optional smooth height transition (needs JS to set max-height dynamically or use grid) */
+    .full-text {
+      transition: all 0.4s ease;
+    }
+    .glass {
+      backdrop-filter: blur(10px);
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .full-text {
+      transition: all 0.4s ease;
+    }
+    .glass {
+      backdrop-filter: blur(10px);
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    

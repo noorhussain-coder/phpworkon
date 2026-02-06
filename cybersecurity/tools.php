@@ -8,14 +8,40 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
 </head>
 
 <body class="bg-black text-white">
-
-    <!-- Navbar Placeholder -->
-    <div id="navbar-placeholder"></div><section class="py-24 bg-black/60 border-y border-white/5 relative overflow-hidden">
-    <div class="absolute top-0 right-0 w-96 h-96 bg-cyan-500/5 rounded-full filter blur-[120px]"></div>
+   <!-- Navbar yahan load hoga -->
+      <div id="navbar-placeholder" class="min-h-[80px]"></div>
+<!-- 
+<div id="navbar"></div>
+    <div class="news-container" style="background: #111; color: #0f0; padding: px; font-family: 'Courier New', monospace; border: 1px solid #333;">
+    <span style="background: #f00; color: #fff; padding: 2px 8px; font-weight: bold; margin-right: 10px;">CYBER ALERTS:</span>
     
+    <marquee id="cyber-marquee" behavior="scroll" direction="left" scrollamount="6">
+        Loading latest worldwide cyber security alerts...
+    </marquee>
+</div>
+    </div> -->
+<section class="relative h-[80vh] flex items-center justify-center overflow-hidden border-b border-white/5">
+    <video autoplay muted loop playsinline class="absolute z-0 w-auto min-w-full min-h-full max-w-none opacity-60 object-cover">
+        <source src="/tools2.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black z-10"></div>
+
+    <div class="container mx-auto px-6 relative z-20 text-center">
+        <h1 class="text-5xl md:text-4xl font-black mb-6 tracking-tighter uppercase italic text-white">
+            Cyber <span class="text-cyan-100">Toolkit</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed font-light">
+            Professional grade cybersecurity resources. Handpicked tools for <span class="text-white font-bold">Ethical Hackers</span> and Security Researchers.
+        </p>
+    </div>
+</section>
+
     <div class="container mx-auto px-6 relative z-10">
         <div class="text-center mb-16">
             <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter italic text-white">
@@ -102,13 +128,126 @@
 
         </div>
     </div>
+<!-- ──────────────────────────────────────────────── -->
+<!-- CYBERSECURITY TOOLS SECTION (Interactive wala hata diya) -->
+<!-- ──────────────────────────────────────────────── -->
+<div class="container mx-auto px-6 relative z-10 py-16">
+    <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter italic text-white">
+            Cyber <span class="text-cyan-500">Toolkit</span>
+        </h2>
+        <p class="text-gray-400 mt-4 max-w-2xl mx-auto">
+            Professional grade open-source tools for ethical hackers, pentesters & security researchers.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Nmap -->
+        <div class="glass p-8 rounded-3xl border-t-4 border-cyan-500 shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(0,212,255,0.5)]">
+            <i class="fas fa-sitemap text-5xl text-cyan-500 mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4 text-white">Nmap</h3>
+            <p class="text-gray-300 text-sm mb-6 leading-relaxed">
+                The ultimate network scanner for discovery, port scanning, service detection & OS fingerprinting.
+            </p>
+            <a href="https://nmap.org" target="_blank" class="block w-full bg-cyan-600/30 hover:bg-cyan-600/60 text-white font-medium py-3 rounded-lg text-center transition text-sm uppercase tracking-wide">
+                Explore Nmap →
+            </a>
+        </div>
+
+        <!-- Wireshark -->
+        <div class="glass p-8 rounded-3xl border-t-4 border-white shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(255,255,255,0.3)]">
+            <i class="fas fa-eye text-5xl text-white mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4 text-white">Wireshark</h3>
+            <p class="text-gray-300 text-sm mb-6 leading-relaxed">
+                Industry standard packet analyzer for deep inspection of network traffic.
+            </p>
+            <a href="https://www.wireshark.org" target="_blank" class="block w-full bg-white/10 hover:bg-white/30 text-white font-medium py-3 rounded-lg text-center transition text-sm uppercase tracking-wide">
+                Explore Wireshark →
+            </a>
+        </div>
+
+        <!-- Metasploit -->
+        <div class="glass p-8 rounded-3xl border-t-4 border-cyan-500 shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(0,212,255,0.5)]">
+            <i class="fas fa-bomb text-5xl text-cyan-500 mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4 text-white">Metasploit Framework</h3>
+            <p class="text-gray-300 text-sm mb-6 leading-relaxed">
+                Most popular penetration testing framework for exploiting vulnerabilities.
+            </p>
+            <a href="https://www.metasploit.com" target="_blank" class="block w-full bg-cyan-600/30 hover:bg-cyan-600/60 text-white font-medium py-3 rounded-lg text-center transition text-sm uppercase tracking-wide">
+                Explore Metasploit →
+            </a>
+        </div>
+
+        <!-- Burp Suite -->
+        <div class="glass p-8 rounded-3xl border-t-4 border-white shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(255,255,255,0.3)]">
+            <i class="fas fa-globe text-5xl text-white mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4 text-white">Burp Suite</h3>
+            <p class="text-gray-300 text-sm mb-6 leading-relaxed">
+                Essential web application security testing toolkit (proxy, scanner, intruder).
+            </p>
+            <a href="https://portswigger.net/burp" target="_blank" class="block w-full bg-white/10 hover:bg-white/30 text-white font-medium py-3 rounded-lg text-center transition text-sm uppercase tracking-wide">
+                Explore Burp →
+            </a>
+        </div>
+
+        <!-- sqlmap -->
+        <div class="glass p-8 rounded-3xl border-t-4 border-cyan-500 shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(0,212,255,0.5)]">
+            <i class="fas fa-database text-5xl text-cyan-500 mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4 text-white">sqlmap</h3>
+            <p class="text-gray-300 text-sm mb-6 leading-relaxed">
+                Automatic SQL injection detection and database takeover tool.
+            </p>
+            <a href="https://sqlmap.org" target="_blank" class="block w-full bg-cyan-600/30 hover:bg-cyan-600/60 text-white font-medium py-3 rounded-lg text-center transition text-sm uppercase tracking-wide">
+                Explore sqlmap →
+            </a>
+        </div>
+
+        <!-- Wazuh -->
+        <div class="glass p-8 rounded-3xl border-t-4 border-white shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(255,255,255,0.3)]">
+            <i class="fas fa-shield-virus text-5xl text-white mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4 text-white">Wazuh</h3>
+            <p class="text-gray-300 text-sm mb-6 leading-relaxed">
+                Open-source security monitoring platform (HIDS, SIEM, vulnerability detection).
+            </p>
+            <a href="https://wazuh.com" target="_blank" class="block w-full bg-white/10 hover:bg-white/30 text-white font-medium py-3 rounded-lg text-center transition text-sm uppercase tracking-wide">
+                Explore Wazuh →
+            </a>
+        </div>
+
+        <!-- OpenVAS -->
+        <div class="glass p-8 rounded-3xl border-t-4 border-cyan-500 shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(0,212,255,0.5)]">
+            <i class="fas fa-bug text-5xl text-cyan-500 mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4 text-white">OpenVAS</h3>
+            <p class="text-gray-300 text-sm mb-6 leading-relaxed">
+                Full-featured open-source vulnerability scanner (Nessus alternative).
+            </p>
+            <a href="https://www.greenbone.net/en/products/community-edition/" target="_blank" class="block w-full bg-cyan-600/30 hover:bg-cyan-600/60 text-white font-medium py-3 rounded-lg text-center transition text-sm uppercase tracking-wide">
+                Explore OpenVAS →
+            </a>
+        </div>
+
+        <!-- Hashcat -->
+        <div class="glass p-8 rounded-3xl border-t-4 border-white shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(255,255,255,0.3)]">
+            <i class="fas fa-key text-5xl text-white mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4 text-white">Hashcat</h3>
+            <p class="text-gray-300 text-sm mb-6 leading-relaxed">
+                World's fastest password recovery tool with GPU acceleration.
+            </p>
+            <a href="https://hashcat.net/hashcat/" target="_blank" class="block w-full bg-white/10 hover:bg-white/30 text-white font-medium py-3 rounded-lg text-center transition text-sm uppercase tracking-wide">
+                Explore Hashcat →
+            </a>
+        </div>
+
+    </div>
+</div>
 </section>
 
     <!-- New Section: CYBERSECURITY TOOLS BY CATEGORY (Image ke mutabiq) -->
     <!-- Yeh section image ke style mein hai – categories with tools list, white-aqua theme -->
     <section class="py-24 bg-[#0a0d12] border-y border-white/5">
         <div class="container mx-auto px-6">
-            <h2 class="text-5xl md:text-6xl font-black mb-16 text-center uppercase tracking-tighter">
+            <h2 class="text-5xl md:text-4xl font-black mb-16 text-center uppercase tracking-tighter">
                 CYBERSECURITY <span class="text-cyan-500">TOOLS</span> BY CATEGORY
             </h2>
 
@@ -116,7 +255,7 @@
                 
                 <!-- Category 1: Information Gathering -->
                 <div class="glass p-8 rounded-3xl border-t-4 border-white/80 shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-300 hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] hover:scale-[1.02]">
-                    <h3 class="text-2xl font-black mb-6 text-white uppercase">Information Gathering</h3>
+                    <h3 class="text-1xl font-black mb-6 text-white uppercase">Information Gathering</h3>
                     <ul class="text-gray-300 space-y-3">
                         <li><a href="https://nmap.org/" target="_blank" class="hover:text-cyan-400 transition">> Nmap</a></li>
                         <li><a href="https://www.shodan.io/" target="_blank" class="hover:text-cyan-400 transition">> Shodan</a></li>
@@ -129,7 +268,7 @@
 
                 <!-- Category 2: Wireless Hacking -->
                 <div class="glass p-8 rounded-3xl border-t-4 border-cyan-400 shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all duration-300 hover:shadow-[0_0_35px_rgba(0,212,255,0.6)] hover:scale-[1.02]">
-                    <h3 class="text-2xl font-black mb-6 text-white uppercase">Wireless Hacking</h3>
+                    <h3 class="text-1xl font-black mb-6 text-white uppercase">Wireless Hacking</h3>
                     <ul class="text-gray-300 space-y-3">
                         <li><a href="https://www.aircrack-ng.org/" target="_blank" class="hover:text-cyan-400 transition">> Aircrack-ng</a></li>
                         <li><a href="https://wifite.net/" target="_blank" class="hover:text-cyan-400 transition">> Wifite</a></li>
@@ -141,7 +280,7 @@
 
                 <!-- Category 3: Password Cracking -->
                 <div class="glass p-8 rounded-3xl border-t-4 border-white/80 shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-300 hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] hover:scale-[1.02]">
-                    <h3 class="text-2xl font-black mb-6 text-white uppercase">Password Cracking</h3>
+                    <h3 class="text-1xl font-black mb-6 text-white uppercase">Password Cracking</h3>
                     <ul class="text-gray-300 space-y-3">
                         <li><a href="https://github.com/openwall/john" target="_blank" class="hover:text-cyan-400 transition">> John the Ripper</a></li>
                         <li><a href="https://hashcat.net/hashcat/" target="_blank" class="hover:text-cyan-400 transition">> Hashcat</a></li>
@@ -153,7 +292,7 @@
 
                 <!-- Category 4: Vulnerability Scanning -->
                 <div class="glass p-8 rounded-3xl border-t-4 border-cyan-400 shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all duration-300 hover:shadow-[0_0_35px_rgba(0,212,255,0.6)] hover:scale-[1.02]">
-                    <h3 class="text-2xl font-black mb-6 text-white uppercase">Vulnerability Scanning</h3>
+                    <h3 class="text-1xl font-black mb-6 text-white uppercase">Vulnerability Scanning</h3>
                     <ul class="text-gray-300 space-y-3">
                         <li><a href="https://www.openvas.org/" target="_blank" class="hover:text-cyan-400 transition">> OpenVAS</a></li>
                         <li><a href="https://www.tenable.com/products/nessus" target="_blank" class="hover:text-cyan-400 transition">> Nessus</a></li>
@@ -165,7 +304,7 @@
 
                 <!-- Category 5: Forensics -->
                 <div class="glass p-8 rounded-3xl border-t-4 border-white/80 shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-300 hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] hover:scale-[1.02]">
-                    <h3 class="text-2xl font-black mb-6 text-white uppercase">Forensics</h3>
+                    <h3 class="text-1xl font-black mb-6 text-white uppercase">Forensics</h3>
                     <ul class="text-gray-300 space-y-3">
                         <li><a href="https://www.sleuthkit.org/" target="_blank" class="hover:text-cyan-400 transition">> Sleuth Kit</a></li>
                         <li><a href="https://www.autopsy.com/" target="_blank" class="hover:text-cyan-400 transition">> Autopsy</a></li>
@@ -176,7 +315,7 @@
 
                 <!-- Category 6: Exploitation & Web Assessment -->
                 <div class="glass p-8 rounded-3xl border-t-4 border-cyan-400 shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all duration-300 hover:shadow-[0_0_35px_rgba(0,212,255,0.6)] hover:scale-[1.02]">
-                    <h3 class="text-2xl font-black mb-6 text-white uppercase">Exploitation & Web Assessment</h3>
+                    <h3 class="text-1xl font-black mb-6 text-white uppercase">Exploitation & Web Assessment</h3>
                     <ul class="text-gray-300 space-y-3">
                         <li><a href="https://portswigger.net/burp" target="_blank" class="hover:text-cyan-400 transition">> Burp Suite</a></li>
                         <li><a href="https://www.metasploit.com/" target="_blank" class="hover:text-cyan-400 transition">> Metasploit</a></li>
@@ -194,5 +333,40 @@
     <div id="footer-placeholder"></div>
 
     <script src="script.js"></script>
+    
+<script>
+fetch('navbar.html')
+.then(r => r.text())
+.then(html => {
+  document.getElementById('navbar').innerHTML = html;
+
+  /* ========== ACTIVE LINK ========== */
+  let page = location.pathname.split('/').pop();
+  if(page === '' || page === '/') page = 'index.html';
+
+  document.querySelectorAll('.nav-link').forEach(link=>{
+    if(link.getAttribute('href') === page){
+      link.classList.add('active');
+    }
+  });
+
+  /* ========== THEME TOGGLE ========== */
+  const toggle = document.getElementById('themeToggle');
+
+  if(localStorage.getItem('theme') === 'light'){
+    document.body.classList.add('light');
+    toggle.checked = true;
+  }
+
+  toggle.addEventListener('change',()=>{
+    document.body.classList.toggle('light');
+    localStorage.setItem(
+      'theme',
+      toggle.checked ? 'light' : 'dark'
+    );
+  });
+});
+</script>
+
 </body>
 </html>

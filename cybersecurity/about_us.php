@@ -11,213 +11,242 @@
 </head>
 
 <body class="bg-black text-white">
+    <div id="navbar-placeholder" class="min-h-[80px]"></div>
 
-    <!-- Navbar Placeholder -->
-    <div id="navbar-placeholder"></div>
+    <div class="news-container" style="background: #111; color: #0f0; padding: 3px; font-family: 'Courier New', monospace; border: 1px solid #333;">
+    <span style="background: #f00; color: #fff; padding: 2px 8px; font-weight: bold; margin-right: 10px;">CYBER ALERTS:</span>
+    
+    <marquee id="cyber-marquee" behavior="scroll" direction="left" scrollamount="6">
+        Loading latest worldwide cyber security alerts...
+    </marquee>
+</div>
+    </div>
+<section class="relative min-h-[60vh] md:min-h-[80vh] py-16 sm:py-20 md:py-24 lg:py-32 bg-black overflow-hidden flex items-center justify-center">
+  <!-- Background Video -->
+  <video
+    autoplay
+    muted
+    loop
+    playsinline
+    class="absolute inset-0 w-full h-full object-cover opacity-40 md:opacity-50"
+  >
+    <source src="about11.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
 
-    <!-- 1. Hero Section – yahan background image add ki -->
-    <section class="relative py-32 bg-gradient-to-b from-[#080a0f] to-black overflow-hidden bg-cover bg-center bg-no-repeat"
-             style="background-image: url('https://thumbs.dreamstime.com/b/digital-padlock-circuit-board-conceptual-image-data-protection-futuristic-design-cybersecurity-themes-ai-glowing-blue-320844660.jpg');">
-        <div class="absolute inset-0 opacity-70 bg-black/60"></div> <!-- Dark overlay taake text readable rahe -->
-        <div class="absolute inset-0 opacity-10"
-             style="background-image: linear-gradient(#00d4ff 1px, transparent 1px), linear-gradient(90deg, #00d4ff 1px, transparent 1px); background-size: 45px 45px;"></div>
-        <div class="container mx-auto px-6 relative z-10 text-center">
-            <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tighter uppercase">
-                About <span class="text-cyan-500">CyberGuard</span>
-            </h1>
-            <p class="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-                Defending the digital world, one awareness at a time.
-            </p>
-        </div>
-    </section>
+  <!-- Stronger overlay on mobile for better readability -->
+  <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/85 z-10"></div>
 
-    <!-- Baaki code bilkul same (no changes) -->
-    <!-- 2 & 3. Our Mission and Our Vision -->
-    <section class="py-24 bg-[#0a0d12] border-b border-white/5">
+  <!-- Optional subtle grid / binary overlay (lighter on mobile) -->
+  <div
+    class="absolute inset-0 opacity-5 sm:opacity-10 z-10 pointer-events-none"
+    style="background-image: linear-gradient(#00d4ff 1px, transparent 1px), linear-gradient(90deg, #00d4ff 1px, transparent 1px); background-size: 35px 35px;"
+  ></div>
+
+  <!-- Main content – centered both horizontally & vertically -->
+  <div class="relative z-20 container mx-auto px-5 sm:px-6 lg:px-8 text-center">
+    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight leading-none uppercase mb-4 md:mb-6">
+      <span class="block text-white">ABOUT</span>
+      <span class="text-cyan-500">CYBERGUARD</span>
+    </h1>
+
+    <p class="text-lg sm:text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed font-light">
+      Defending the digital world,<br class="sm:hidden" />
+      one awareness at a time.
+    </p>
+  </div>
+</section>
+    <section class="py-10 pb-10 bg-[#0a0d12] border-b border-white/5">
         <div class="container mx-auto px-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                
-                <!-- Mission Card -->
-                <div class="glass p-10 rounded-3xl border-t-4 border-cyan-500 shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,212,255,0.5)]">
-                    <h2 class="text-4xl md:text-5xl font-black mb-6 uppercase tracking-tighter text-center text-white">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass p-8 rounded-3xl border-t-4 border-cyan-500 shadow-[0_0_20px_rgba(0,212,255,0.3)]">
+                    <h2 class="text-3xl md:text-2xl font-black mb-4 uppercase tracking-tighter text-center text-white">
                         OUR <span class="text-cyan-500">MISSION</span>
                     </h2>
-                    <p class="text-gray-300 text-lg md:text-xl leading-relaxed text-center">
-                        To empower every individual and organization with practical cybersecurity knowledge so they can protect themselves and others in an increasingly connected world.
+                    <p class="text-gray-300 text-base leading-relaxed text-center">
+                        To empower every individual and organization with practical cybersecurity knowledge so they can protect themselves and others.
                     </p>
                 </div>
-
-                <!-- Vision Card -->
-                <div class="glass p-10 rounded-3xl border-t-4 border-cyan-400 shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,212,255,0.5)]">
-                    <h2 class="text-4xl md:text-5xl font-black mb-6 uppercase tracking-tighter text-center text-white">
+                <div class="glass p-8 rounded-3xl border-t-4 border-cyan-400 shadow-[0_0_20px_rgba(0,212,255,0.3)]">
+                    <h2 class="text-3xl md:text-2xl font-black mb-4 uppercase tracking-tighter text-center text-white">
                         OUR <span class="text-cyan-400">VISION</span>
                     </h2>
-                    <p class="text-gray-300 text-lg md:text-xl leading-relaxed text-center">
-                        A cyber-secure world where awareness eliminates fear, and every digital citizen confidently defends their online life against evolving threats.
+                    <p class="text-gray-300 text-base leading-relaxed text-center">
+                        A cyber-secure world where awareness eliminates fear, and every digital citizen confidently defends their online life.
                     </p>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- 4. Who We Are -->
-    <section class="py-24 bg-[#080a0f]">
-        <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-black mb-12 text-center uppercase tracking-tighter italic">Who <span class="text-cyan-500">We Are</span></h2>
-            <div class="max-w-4xl mx-auto text-center">
-                <p class="text-gray-300 text-lg leading-relaxed mb-10">
+    <section class="py-10 pb-10 bg-[#080a0f]">
+        <div class="container mx-auto px-5">
+            <h2 class="text-3xl font-black mb-6 text-center uppercase tracking-tighter italic">Who <span class="text-cyan-500">We Are</span></h2>
+            <div class="max-w-3xl mx-auto text-center">
+                <p class="text-gray-300 text-base leading-relaxed mb-6">
                     CyberGuard started in 2024 as a passion project by cybersecurity experts who were tired of seeing people fall victim to preventable attacks.
                 </p>
-                <p class="text-gray-300 text-lg leading-relaxed">
-                    Today, we are a growing community of ethical hackers, trainers, researchers, and awareness advocates dedicated to making cybersecurity simple, accessible, and effective for everyone.
+                <p class="text-gray-300 text-base leading-relaxed">
+                    Today, we are a growing community of ethical hackers, trainers, researchers, and awareness advocates dedicated to making cybersecurity simple.
                 </p>
             </div>
         </div>
     </section>
 
-    <!-- 5. Why CyberGuard? -->
-    <section class="py-24 bg-black/60 border-y border-white/5">
+    <section class="py-10 pb-10 bg-black/60 border-y border-white/5">
         <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-black mb-16 text-center uppercase tracking-tighter italic">
+            <h2 class="text-3xl font-black mb-10 text-center uppercase tracking-tighter italic">
                 Why Choose <span class="text-cyan-500">CyberGuard?</span>
             </h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                
-                <!-- Card 1: White Theme -->
-                <div class="glass p-8 rounded-3xl border-t-4 border-white/80 shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-300 hover:shadow-[0_0_35px_rgba(255,255,255,0.4)] text-center">
-                    <i class="fas fa-graduation-cap text-5xl text-white/90 mb-6"></i>
-                    <h3 class="text-2xl font-black mb-4 text-white">
-                        Real-World Training
-                    </h3>
-                    <p class="text-gray-300 text-base leading-relaxed">
-                        Practical, up-to-date modules built by actual security professionals.
-                    </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass p-6 rounded-3xl border-t-4 border-white/80 text-center">
+                    <i class="fas fa-graduation-cap text-4xl text-white/90 mb-4"></i>
+                    <h3 class="text-xl font-black mb-2 text-white">Real-World Training</h3>
+                    <p class="text-gray-400 text-sm">Practical modules built by actual security professionals.</p>
                 </div>
-
-                <!-- Card 2: Aqua/Cyan Theme -->
-                <div class="glass p-8 rounded-3xl border-t-4 border-cyan-400 shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all duration-300 hover:shadow-[0_0_35px_rgba(0,212,255,0.6)] text-center">
-                    <i class="fas fa-tools text-5xl text-cyan-400 mb-6"></i>
-                    <h3 class="text-2xl font-black mb-4 text-white">
-                        Free & Powerful Tools
-                    </h3>
-                    <p class="text-gray-300 text-base leading-relaxed">
-                        Advanced scanners and analyzers — no paywalls, no catch.
-                    </p>
+                <div class="glass p-6 rounded-3xl border-t-4 border-cyan-400 text-center">
+                    <i class="fas fa-tools text-4xl text-cyan-400 mb-4"></i>
+                    <h3 class="text-xl font-black mb-2 text-white">Free & Powerful Tools</h3>
+                    <p class="text-gray-400 text-sm">Advanced scanners and analyzers — no paywalls.</p>
                 </div>
-
-                <!-- Card 3: Red Theme -->
-                <div class="glass p-8 rounded-3xl border-t-4 border-red-500 shadow-[0_0_20px_rgba(239,68,68,0.3)] transition-all duration-300 hover:shadow-[0_0_35px_rgba(239,68,68,0.6)] text-center">
-                    <i class="fas fa-users text-5xl text-red-500 mb-6"></i>
-                    <h3 class="text-2xl font-black mb-4 text-white">
-                        Community-Driven
-                    </h3>
-                    <p class="text-gray-300 text-base leading-relaxed">
-                        Built for users, improved by users — your feedback shapes us.
-                    </p>
+                <div class="glass p-6 rounded-3xl border-t-4 border-red-500 text-center">
+                    <i class="fas fa-users text-4xl text-red-500 mb-4"></i>
+                    <h3 class="text-xl font-black mb-2 text-white">Community-Driven</h3>
+                    <p class="text-gray-400 text-sm">Built for users, improved by users worldwide.</p>
                 </div>
-
             </div>
         </div>
-    </section>  
+    </section>
 
-    <!-- 6. Our Journey (Timeline) -->
-    <section class="py-24 bg-[#0a0d12]">
+    <section class="py-10 pb-10 bg-[#0a0d12]">
         <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-black mb-16 text-center uppercase tracking-tighter italic">
+            <h2 class="text-3xl font-black mb-10 text-center uppercase tracking-tighter italic">
                 Our <span class="text-cyan-500">Journey</span>
             </h2>
-            <div class="max-w-5xl mx-auto space-y-16">
-                
-                <!-- 2024 – White Theme -->
-                <div class="flex flex-col md:flex-row items-center gap-8">
-                    <div class="w-28 h-28 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 border-2 border-white/40">
-                        <span class="text-4xl font-black text-white">2024</span>
+            <div class="max-w-5xl mx-auto space-y-10">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-20 h-20 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 border-2 border-white/40">
+                        <span class="text-2xl font-black text-white">2024</span>
                     </div>
-                    <div class="glass p-8 rounded-2xl flex-1 border-t-4 border-white/60 shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]">
-                        <h3 class="text-2xl font-bold mb-3 text-white">The Beginning</h3>
-                        <p class="text-gray-300">Started as a small awareness blog after seeing too many preventable breaches.</p>
+                    <div class="glass p-6 rounded-2xl flex-1 border-t-4 border-white/60">
+                        <h3 class="text-xl font-bold mb-2 text-white">The Beginning</h3>
+                        <p class="text-gray-300 text-sm">Started as a small awareness blog for preventable breaches.</p>
                     </div>
                 </div>
-
-                <!-- 2025 – Aqua/Cyan Theme -->
-                <div class="flex flex-col md:flex-row-reverse items-center gap-8">
-                    <div class="w-28 h-28 rounded-full bg-cyan-500/20 flex items-center justify-center flex-shrink-0 border-2 border-cyan-400/60">
-                        <span class="text-4xl font-black text-cyan-400">2025</span>
+                <div class="flex flex-col md:flex-row-reverse items-center gap-6">
+                    <div class="w-20 h-20 rounded-full bg-cyan-500/20 flex items-center justify-center flex-shrink-0 border-2 border-cyan-400/60">
+                        <span class="text-2xl font-black text-cyan-400">2025</span>
                     </div>
-                    <div class="glass p-8 rounded-2xl flex-1 border-t-4 border-cyan-400 shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,212,255,0.5)]">
-                        <h3 class="text-2xl font-bold mb-3 text-white">Expansion</h3>
-                        <p class="text-gray-300">Launched free tools, video series, and crossed 100,000 users globally.</p>
+                    <div class="glass p-6 rounded-2xl flex-1 border-t-4 border-cyan-400">
+                        <h3 class="text-xl font-bold mb-2 text-white">Expansion</h3>
+                        <p class="text-gray-300 text-sm">Launched free tools and crossed 100,000 users globally.</p>
                     </div>
                 </div>
-
-                <!-- 2026 – White Theme -->
-                <div class="flex flex-col md:flex-row items-center gap-8">
-                    <div class="w-28 h-28 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 border-2 border-white/40">
-                        <span class="text-4xl font-black text-white">2026</span>
-                    </div>
-                    <div class="glass p-8 rounded-2xl flex-1 border-t-4 border-white/60 shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)]">
-                        <h3 class="text-2xl font-bold mb-3 text-white">Today</h3>
-                        <p class="text-gray-300">Building AI-powered tools, enterprise programs, and global awareness campaigns.</p>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
 
-    <!-- 7. Core Values -->
-    <section class="py-24 bg-black border-y border-white/5">
+    <section class="py-10 pb-10 bg-black border-y border-white/5">
         <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-black mb-16 text-center uppercase tracking-tighter italic">Our <span class="text-cyan-500">Core Values</span></h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="glass p-8 rounded-3xl text-center">
-                    <i class="fas fa-shield-halved text-5xl text-cyan-500 mb-6"></i>
-                    <h3 class="text-xl font-bold mb-3">Integrity</h3>
-                    <p class="text-gray-400 text-sm">We believe in ethical practices and transparency in everything we do.</p>
+            <h2 class="text-3xl font-black mb-10 text-center uppercase tracking-tighter italic">Our <span class="text-cyan-500">Core Values</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass p-6 rounded-3xl text-center">
+                    <i class="fas fa-shield-halved text-4xl text-cyan-500 mb-4"></i>
+                    <h3 class="text-lg font-bold mb-2">Integrity</h3>
+                    <p class="text-gray-400 text-xs">Ethical practices and transparency in everything.</p>
                 </div>
-                <div class="glass p-8 rounded-3xl text-center">
-                    <i class="fas fa-users-gear text-5xl text-cyan-500 mb-6"></i>
-                    <h3 class="text-xl font-bold mb-3">Empowerment</h3>
-                    <p class="text-gray-400 text-sm">Education is power — we make complex topics simple for everyone.</p>
+                <div class="glass p-6 rounded-3xl text-center">
+                    <i class="fas fa-users-gear text-4xl text-cyan-500 mb-4"></i>
+                    <h3 class="text-lg font-bold mb-2">Empowerment</h3>
+                    <p class="text-gray-400 text-xs">Education is power — making complex topics simple.</p>
                 </div>
-                <div class="glass p-8 rounded-3xl text-center">
-                    <i class="fas fa-infinity text-5xl text-cyan-500 mb-6"></i>
-                    <h3 class="text-xl font-bold mb-3">Innovation</h3>
-                    <p class="text-gray-400 text-sm">Constantly evolving tools and content to stay ahead of threats.</p>
+                <div class="glass p-6 rounded-3xl text-center">
+                    <i class="fas fa-infinity text-4xl text-cyan-500 mb-4"></i>
+                    <h3 class="text-lg font-bold mb-2">Innovation</h3>
+                    <p class="text-gray-400 text-xs">Evolving tools to stay ahead of threats.</p>
                 </div>
-                <div class="glass p-8 rounded-3xl text-center">
-                    <i class="fas fa-handshake-angle text-5xl text-cyan-500 mb-6"></i>
-                    <h3 class="text-xl font-bold mb-3">Community</h3>
-                    <p class="text-gray-400 text-sm">We grow stronger together — your voice matters.</p>
+                <div class="glass p-6 rounded-3xl text-center">
+                    <i class="fas fa-handshake-angle text-4xl text-cyan-500 mb-4"></i>
+                    <h3 class="text-lg font-bold mb-2">Community</h3>
+                    <p class="text-gray-400 text-xs">We grow stronger together — your voice matters.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 8. Call to Action -->
-    <section class="py-24 bg-gradient-to-b from-black to-[#05070a]">
+    <section class="py-10 pb-10 bg-gradient-to-b from-black to-[#05070a]">
         <div class="container mx-auto px-6 text-center">
-            <h2 class="text-4xl md:text-5xl font-black mb-8 uppercase tracking-tighter">
+            <h2 class="text-3xl md:text-3xl font-black mb-6 uppercase tracking-tighter">
                 Join the <span class="text-cyan-500">CyberGuard Family</span>
             </h2>
-            <p class="text-gray-400 text-xl mb-12 max-w-3xl mx-auto">
-                Whether you're here to learn, contribute, or collaborate — there's a place for you in our mission.
+            <p class="text-gray-400 text-lg mb-8 max-w-3xl mx-auto">
+                Join our mission to protect the digital world.
             </p>
-            <div class="flex flex-col md:flex-row justify-center gap-6">
-                <a href="awareness.html" class="px-10 py-5 bg-cyan-500 text-black font-bold rounded-xl hover:bg-cyan-400 transition-all uppercase tracking-wider">
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="awareness.html" class="px-8 py-4 bg-cyan-500 text-black font-bold rounded-xl hover:bg-cyan-400 transition-all uppercase text-sm tracking-wider">
                     Start Learning
                 </a>
-                <a href="contact_us.html" class="px-10 py-5 border-2 border-cyan-500 text-cyan-500 font-bold rounded-xl hover:bg-cyan-500 hover:text-black transition-all uppercase tracking-wider">
+                <a href="contact_us.html" class="px-8 py-4 border-2 border-cyan-500 text-cyan-500 font-bold rounded-xl hover:bg-cyan-500 hover:text-black transition-all uppercase text-sm tracking-wider">
                     Get in Touch
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Footer Placeholder -->
     <div id="footer-placeholder"></div>
 
     <script src="script.js"></script>
+    <script>
+        // navbar.js
+document.addEventListener("DOMContentLoaded", () => {
+    let current = window.location.pathname
+        .toLowerCase()
+        .replace(/^\//, "")
+        .replace(/\/$/, "")
+        .split("#")[0]
+        .split("?")[0]
+        .trim();
+
+    // Root / index variations ko standardize
+    if (current === "" || current === "index" || current === ".") {
+        current = "index.html";
+    }
+
+    console.log("Active page →", current);
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        let href = link.getAttribute("href");
+
+        if (!href) return;
+
+        let clean = href
+            .toLowerCase()
+            .replace(/^\//, "")
+            .replace(/\/$/, "")
+            .split("#")[0]
+            .split("?")[0]
+            .trim();
+
+        // Exact match
+        if (clean === current) {
+            link.classList.add("active");
+            return;
+        }
+
+        // Home ke common variations
+        if (current === "index.html") {
+            if (
+                clean === "" ||
+                clean === "index" ||
+                clean === "index.html" ||
+                clean === "." ||
+                clean === "index.html/"
+            ) {
+                link.classList.add("active");
+            }
+        }
+    });
+});
+    </script>
 </body>
 </html>
